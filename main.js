@@ -192,7 +192,7 @@ $('switch').onclick=()=>{
 for(const [label,name,action] of [
   ['インデント','indent-increase',indentMore],['インデント解除','indent-decrease',indentLess],
   ['左','chevron-left',cursorCharLeft],['右','chevron-right',cursorCharRight],
-  ...['(',')','[',']',':','=','+','-','*','/','%','_','"','{','}','&','|','^','~'].map(x=>[x])
+  ...['(',')','[',']',':','=','+','-','*','/','%','<','>','_','"','{','}','&','|','^','~'].map(x=>[x])
 ]){
   const btn=document.createElement('button')
   if(name){btn.innerHTML=icon(name);btn.className='special';btn.setAttribute('aria-label',label)}
