@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PyPad | Python コードテスト</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <body>
 <div id="app">
 <header>
@@ -45,7 +45,7 @@
 <g stroke="#159988" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="20" width="50" height="39" rx="6" fill="white"/><path d="M25 30H75M32 25h.1m5 0h.1m5 0h.1M36 38l6 6-6 6m12 0h10M79 9v10m-5-5h10M12 49v8m-4-4h8"/></g></svg>
 <span>実行するとここに結果が表示されます</span></div>
 <pre hidden id="output"></pre>
-<footer><span><i data-lucide="timer"></i>実行時間 <em id="time">—</em></span><div class="space"></div><span>終了コード <em id="exit">—</em></span></footer>
+<footer><span><i data-lucide="timer"></i>実行時間 <em id="time">—</em></span></footer>
 </section>
 </main>
 <div id="keys" aria-label="入力補助"></div>
@@ -55,8 +55,7 @@
 <label>文字サイズ<select id="size"><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option></select></label>
 <label>インデント<select id="spaces"><option>2</option><option>4</option></select></label>
 <label>実行時間の上限（秒）<select id="limit"><option>2</option><option>5</option><option>10</option><option>30</option></select></label>
-<p>Python は端末上で動作します。実行時間は参考値です。信頼できるコードのみ実行してください。</p>
 <div><button class="primary">閉じる</button></div></form></dialog>
 <div role="status" id="toast" hidden></div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>

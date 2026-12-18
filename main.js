@@ -6,10 +6,10 @@ import {indentUnit,syntaxHighlighting,HighlightStyle} from '@codemirror/language
 import {tags as t} from '@lezer/highlight'
 import {setDiagnostics} from '@codemirror/lint'
 import {undo,redo,indentMore,indentLess,cursorCharLeft,cursorCharRight} from '@codemirror/commands'
-import {createIcons,SquareTerminal,RotateCcw,Copy,Play,Square,FileCode2,Undo2,Redo2,Settings2,Maximize,Minimize,LogIn,ClipboardPaste,Trash2,Terminal,Timer,CheckCheck,IndentIncrease,IndentDecrease,ChevronLeft,ChevronRight,PanelsTopLeft} from 'lucide'
+import {createIcons,SquareTerminal,RotateCcw,Copy,Play,Square,FileCode2,Undo2,Redo2,Settings2,Maximize,Minimize,LogIn,ClipboardPaste,Trash2,Terminal,Timer,IndentIncrease,IndentDecrease,ChevronLeft,ChevronRight,PanelsTopLeft} from 'lucide'
 const $=id=>document.getElementById(id)
 const icon=name=>'<i data-lucide="'+name+'"></i>'
-const draw=()=>createIcons({icons:{SquareTerminal,RotateCcw,Copy,Play,Square,FileCode2,Undo2,Redo2,Settings2,Maximize,Minimize,LogIn,ClipboardPaste,Trash2,Terminal,Timer,CheckCheck,IndentIncrease,IndentDecrease,ChevronLeft,ChevronRight,PanelsTopLeft}})
+const draw=()=>createIcons({icons:{SquareTerminal,RotateCcw,Copy,Play,Square,FileCode2,Undo2,Redo2,Settings2,Maximize,Minimize,LogIn,ClipboardPaste,Trash2,Terminal,Timer,IndentIncrease,IndentDecrease,ChevronLeft,ChevronRight,PanelsTopLeft}})
 const main=document.querySelector('main'), input=$('stdin'), key='PyPad.v1'
 let stored={}
 try{stored=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -35,7 +35,7 @@ function notify(text){
 function save(){
   try{
     localStorage.setItem(key,JSON.stringify({source:view.state.doc.toString(),input:input.value,prefs}))
-    if(!$('save').querySelector('svg')){$('save').innerHTML=icon('check-check')+'保存済み';draw()}
+    $('save').textContent=''
   }catch{$('save').textContent='保存できません'}
 }
 function position(state){
@@ -86,7 +86,6 @@ function show(){
   $('output').classList.toggle('bad',tab==='err')
   $('output').textContent=busy?(loaded?'実行中…':'Python を準備中…'):result?.[tab]||'出力なし'
   $('time').textContent=result?.ms==null?'—':result.ms.toFixed(1)+' ms'
-  $('exit').textContent=result?.code??'—'
   $('status').textContent=busy?'実行中':result?.label??(result?(result.code===0?'正常終了':'エラー'):'')
   $('status').classList.toggle('bad',!!result&&result.code!==0)
   $('run').innerHTML=busy?icon('square')+'停止':icon('play')+'実行'
@@ -193,7 +192,7 @@ $('switch').onclick=()=>{
 for(const [label,name,action] of [
   ['インデント','indent-increase',indentMore],['インデント解除','indent-decrease',indentLess],
   ['左','chevron-left',cursorCharLeft],['右','chevron-right',cursorCharRight],
-  ...['(',')','[',']',':','=','+','-','*','/','%','<','>','_','!',',','.','#',"'","\u0022",'{','}','&','|','^','~','@','\\',';'].map(x=>[x])
+  ...['(',')','[',']',':','=','+','-','*','/','%','_','"','{','}','&','|','^','~'].map(x=>[x])
 ]){
   const btn=document.createElement('button')
   if(name){btn.innerHTML=icon(name);btn.className='special';btn.setAttribute('aria-label',label)}

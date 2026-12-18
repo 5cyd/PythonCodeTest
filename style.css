@@ -26,7 +26,7 @@ strong{gap:9px;font-size:16px}
 strong svg{color:var(--teal);width:21px;height:21px}
 b{height:17px;width:1px;background:var(--line);margin:0 6px}
 footer{gap:10px;color:var(--muted);font-size:13px;min-height:40px;padding:0 16px;border-top:1px solid #e7eef2;background:#fbfcfd}
-footer span{gap:6px}footer svg{width:16px;height:16px}#save svg{color:var(--teal)}
+footer span{gap:6px}footer svg{width:16px;height:16px}#save:empty{display:none}
 em{font:600 14px var(--mono);color:var(--ink)}
 #editor,textarea,pre,#empty{flex:1;min-height:0;margin:0;overflow:auto}
 .cm-editor{height:100%;font-size:var(--font)}
