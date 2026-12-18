@@ -127,7 +127,9 @@ function failure(error){
   finish({err:'Python を起動または実行できませんでした。再実行してください。\n'+error,failed:true})
 }
 function start(){
-  const w=worker=new Worker('worker.js')
+  const url=new URL('worker.js?v=5',document.baseURI)
+  if(ipad&&navigator.maxTouchPoints>1)url.searchParams.set('touch',navigator.maxTouchPoints)
+  const w=worker=new Worker(url)
   w.onerror=e=>{if(w===worker)failure(e.message)}
   w.onmessage=({data:d})=>{
     if(w!==worker)return

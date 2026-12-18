@@ -1,6 +1,12 @@
 // The worker is replaced after each execution so imports and globals cannot leak into the next run.
 let py
 async function boot(){
+  // WorkerNavigator lacks maxTouchPoints. Forward the page's value before both
+  // Pyodide and CPython check for desktop-mode iPads (pyodide/pyodide#5695).
+  const touch=Number(new URL(self.location.href).searchParams.get('touch'))
+  if(touch>1&&navigator.maxTouchPoints!==touch){
+    Object.defineProperty(navigator,'maxTouchPoints',{value:touch,configurable:true})
+  }
   importScripts('pyodide.js')
   py=await loadPyodide()
   py.runPython(`
