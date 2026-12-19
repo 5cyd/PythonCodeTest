@@ -109,7 +109,7 @@ function failure(error){
 function start(){
   // iPad Safari can use a desktop Mac user agent.
   const ipad=/iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)
-  const url=new URL('worker.js?v=5',document.baseURI)
+  const url=new URL('worker.js?v=7',document.baseURI)
   if(ipad&&navigator.maxTouchPoints>1)url.searchParams.set('touch',navigator.maxTouchPoints)
   const w=worker=new Worker(url)
   w.onerror=e=>{if(w===worker)failure(e.message)}

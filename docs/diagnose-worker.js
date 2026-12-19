@@ -4,7 +4,7 @@ if(new URL(self.location.href).searchParams.has('ping')){
   // Record progress on the parent page while running the production bootstrap.
   const load=self.importScripts.bind(self)
   self.importScripts=(...paths)=>{
-    if(paths[0]!=='pyodide.js')return load(...paths)
+    if(!paths[0].endsWith('/pyodide.js'))return load(...paths)
     postMessage({type:'step',detail:'Pyodide のスクリプトを読み込み中'})
     load(...paths)
     const boot=self.loadPyodide
@@ -15,5 +15,5 @@ if(new URL(self.location.href).searchParams.has('ping')){
       return py
     }
   }
-  load('worker.js?v=5')
+  load('worker.js?v=7')
 }

@@ -76,7 +76,7 @@ function draw(){
   if(!data)return
   $('message').textContent=active?data.detail:data.message
   $('report').hidden=false
-  $('report').textContent=['PyPad 起動診断 1 / '+data.date,data.device,
+  $('report').textContent=['PyPad 起動診断 / '+(data.runtime||'0.29.3')+' / '+data.date,data.device,
     ...names.map((name,i)=>(i+1)+'. '+name+' … '+data.states[i]),
     '最終記録　'+data.detail].join('\n')
   $('copy').hidden=!!active
@@ -141,7 +141,7 @@ function stage(i){
       await new Promise(r=>setTimeout(r,400))
       if(closed)return
       if(i===1||i===2){
-        const url=new URL('diagnose-worker.js',location.href)
+        const url=new URL('diagnose-worker.js?v=7',location.href)
         if(i===1)url.searchParams.set('ping','1')
         if(ipad&&touch>1)url.searchParams.set('touch',touch)
         note(i===1?'Worker の応答待ち':'Python 用 Worker の起動中')
@@ -195,7 +195,7 @@ function stage(i){
 $('run').onclick=async()=>{
   if(active)return
   active={}
-  data={date:new Date().toLocaleString('ja-JP'),device:navigator.userAgent+' / '+navigator.platform+' / タッチ '+touch+' / '+screen.width+'×'+screen.height,
+  data={runtime:'0.27.0',date:new Date().toLocaleString('ja-JP'),device:navigator.userAgent+' / '+navigator.platform+' / タッチ '+touch+' / '+screen.width+'×'+screen.height,
     states:names.map(()=> '未実施'),detail:'開始',message:''}
   for(let i=0;i<names.length;i++){
     data.states[i]='診断中'

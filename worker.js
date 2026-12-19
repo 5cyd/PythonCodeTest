@@ -7,8 +7,9 @@ async function boot(){
   if(touch>1&&navigator.maxTouchPoints!==touch){
     Object.defineProperty(navigator,'maxTouchPoints',{value:touch,configurable:true})
   }
-  importScripts('pyodide.js')
-  py=await loadPyodide()
+  const indexURL=new URL('pyodide-0.27.0/',self.location.href).href
+  importScripts(indexURL+'pyodide.js')
+  py=await loadPyodide({indexURL})
   py.runPython(`
 import sys, io, traceback, json, time, linecache, types
 def check(source):

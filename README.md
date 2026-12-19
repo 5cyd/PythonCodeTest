@@ -12,7 +12,7 @@
 
 ## 実行環境
 
-[Pyodide 0.29.3](https://github.com/pyodide/pyodide/tree/0.29.3) のPythonをWeb Workerで実行します。ランタイムを含む静的ファイルはGitHub Pagesから読み込みます。AtCoderとは処理速度、利用可能なモジュール、メモリなどが異なります。端末上の時間は目安です。実行するコード自体はブラウザの通信機能などを利用できるため、信頼できるコードだけを実行してください。
+[Pyodide 0.27.0](https://github.com/pyodide/pyodide/tree/0.27.0) のPython 3.12.7をWeb Workerで実行します。ランタイムを含む静的ファイルはGitHub Pagesから読み込みます。AtCoderとは処理速度、利用可能なモジュール、メモリなどが異なります。端末上の時間は目安です。実行するコード自体はブラウザの通信機能などを利用できるため、信頼できるコードだけを実行してください。
 
 ## 開発
 
